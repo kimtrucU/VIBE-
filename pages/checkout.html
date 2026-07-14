@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán — VIBE × Whenever</title>
+  <meta name="description" content="Hoàn tất đơn hàng của bạn tại VIBE. Nhập thông tin giao hàng và chọn phương thức thanh toán.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/vibe.css">
+</head>
+<body>
+
+<!-- NAVBAR (minimal for checkout) -->
+<nav class="vibe-navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="vibe-logo">VIBE<span class="logo-dot"></span></a>
+
+    <!-- Checkout steps indicator -->
+    <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase">
+      <span style="color:var(--accent);font-weight:700">
+        <i class="bi bi-check-circle-fill me-1"></i>Giỏ hàng
+      </span>
+      <span style="color:var(--border-light)">›</span>
+      <span style="color:var(--text-primary);font-weight:700">Thanh toán</span>
+      <span style="color:var(--border-light)">›</span>
+      <span style="color:var(--text-muted)">Xác nhận</span>
+    </div>
+
+    <div class="nav-actions">
+      <a href="cart.html" class="btn-vibe btn-vibe-ghost" style="font-size:0.65rem">
+        <i class="bi bi-arrow-left"></i> Giỏ hàng
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- CHECKOUT PAGE -->
+<main class="checkout-wrap">
+  <div class="container-vibe">
+
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <div class="section-label">Bước Cuối</div>
+      <h1 class="section-title" style="font-size:clamp(1.75rem,3vw,2.5rem)">Thông Tin Thanh Toán</h1>
+    </div>
+
+    <form id="checkout-form" novalidate>
+      <div class="checkout-layout">
+
+        <!-- LEFT: Form -->
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+          <!-- Shipping Info -->
+          <div class="form-card">
+            <div class="form-section-title">Thông Tin Giao Hàng</div>
+
+            <div class="form-group">
+              <label class="form-label" for="cust-name">Họ và Tên *</label>
+              <input class="form-control" id="cust-name" type="text" placeholder="Nguyễn Văn A" required autocomplete="name">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cust-email">Email *</label>
+                <input class="form-control" id="cust-email" type="email" placeholder="email@example.com" required autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cust-phone">Số Điện Thoại *</label>
+                <input class="form-control" id="cust-phone" type="tel" placeholder="0901 234 567" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cust-address">Địa Chỉ *</label>
+              <input class="form-control" id="cust-address" type="text" placeholder="Số nhà, tên đường, phường/xã" required autocomplete="street-address">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cust-district">Quận/Huyện *</label>
+                <input class="form-control" id="cust-district" type="text" placeholder="Quận 1" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cust-city">Tỉnh/Thành phố *</label>
+                <select class="form-control" id="cust-city" required>
+                  <option value="">Chọn tỉnh thành...</option>
+                  <option value="TP.HCM">TP. Hồ Chí Minh</option>
+                  <option value="HN">Hà Nội</option>
+                  <option value="DN">Đà Nẵng</option>
+                  <option value="HP">Hải Phòng</option>
+                  <option value="CT">Cần Thơ</option>
+                  <option value="AN">An Giang</option>
+                  <option value="BDg">Bình Dương</option>
+                  <option value="BD">Bình Định</option>
+                  <option value="BR-VT">Bà Rịa - Vũng Tàu</option>
+                  <option value="BL">Bạc Liêu</option>
+                  <option value="BK">Bắc Kạn</option>
+                  <option value="BG">Bắc Giang</option>
+                  <option value="BN">Bắc Ninh</option>
+                  <option value="BT">Bình Thuận</option>
+                  <option value="BP">Bình Phước</option>
+                  <option value="CB">Cao Bằng</option>
+                  <option value="DLk">Đắk Lắk</option>
+                  <option value="DNg">Đắk Nông</option>
+                  <option value="DB">Điện Biên</option>
+                  <option value="DT">Đồng Tháp</option>
+                  <option value="GG">Gia Lai</option>
+                  <option value="GL">Hà Giang</option>
+                  <option value="HT">Hà Tĩnh</option>
+                  <option value="HG">Hậu Giang</option>
+                  <option value="HB">Hòa Bình</option>
+                  <option value="HU">Thừa Thiên Huế</option>
+                  <option value="HY">Hưng Yên</option>
+                  <option value="KH">Khánh Hòa</option>
+                  <option value="KG">Kiên Giang</option>
+                  <option value="KT">Kon Tum</option>
+                  <option value="LC">Lai Châu</option>
+                  <option value="LD">Lâm Đồng</option>
+                  <option value="LS">Lạng Sơn</option>
+                  <option value="LCI">Lào Cai</option>
+                  <option value="LA">Long An</option>
+                  <option value="ND">Nam Định</option>
+                  <option value="NA">Nghệ An</option>
+                  <option value="NB">Ninh Bình</option>
+                  <option value="NT">Ninh Thuận</option>
+                  <option value="PT">Phú Thọ</option>
+                  <option value="PY">Phú Yên</option>
+                  <option value="QB">Quảng Bình</option>
+                  <option value="QNam">Quảng Nam</option>
+                  <option value="QNgai">Quảng Ngãi</option>
+                  <option value="QNi">Quảng Ninh</option>
+                  <option value="QT">Quảng Trị</option>
+                  <option value="ST">Sóc Trăng</option>
+                  <option value="SL">Sơn La</option>
+                  <option value="TN">Tây Ninh</option>
+                  <option value="TB">Thái Bình</option>
+                  <option value="TNo">Thái Nguyên</option>
+                  <option value="TH">Thanh Hóa</option>
+                  <option value="TG">Tiền Giang</option>
+                  <option value="TV">Trà Vinh</option>
+                  <option value="TQ">Tuyên Quang</option>
+                  <option value="VL">Vĩnh Long</option>
+                  <option value="VP">Vĩnh Phúc</option>
+                  <option value="YB">Yên Bái</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label" for="cust-notes">Ghi Chú Đơn Hàng</label>
+              <textarea class="form-control" id="cust-notes" placeholder="Ghi chú cho người giao hàng (tùy chọn)..."></textarea>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-card">
+            <div class="form-section-title">Phương Thức Thanh Toán</div>
+
+            <div class="payment-options">
+              <label class="payment-option selected" id="pay-cod-label">
+                <input type="radio" name="payment" value="cod" checked>
+                <span class="payment-option-icon">🚚</span>
+                <div class="payment-option-info">
+                  <div class="payment-option-name">Thanh toán khi nhận hàng (COD)</div>
+                  <div class="payment-option-desc">Trả tiền mặt khi nhận hàng tại nhà</div>
+                </div>
+              </label>
+
+              <label class="payment-option" id="pay-bank-label">
+                <input type="radio" name="payment" value="bank_transfer">
+                <span class="payment-option-icon">🏦</span>
+                <div class="payment-option-info">
+                  <div class="payment-option-name">Chuyển khoản ngân hàng</div>
+                  <div class="payment-option-desc">Vietcombank • MB Bank • Techcombank</div>
+                </div>
+              </label>
+
+              <label class="payment-option" id="pay-momo-label">
+                <input type="radio" name="payment" value="momo">
+                <span class="payment-option-icon">🟣</span>
+                <div class="payment-option-info">
+                  <div class="payment-option-name">Ví điện tử MoMo</div>
+                  <div class="payment-option-desc">Quét QR thanh toán nhanh</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Bank info (shown when bank transfer selected) -->
+            <div id="bank-info" style="display:none;margin-top:1rem;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius);padding:1.25rem">
+              <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.875rem">Thông tin chuyển khoản</div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);line-height:2">
+                <strong style="color:var(--text-primary)">Ngân hàng:</strong> Vietcombank<br>
+                <strong style="color:var(--text-primary)">Số tài khoản:</strong> <span style="color:var(--accent);letter-spacing:0.05em">1234 5678 9012</span><br>
+                <strong style="color:var(--text-primary)">Chủ tài khoản:</strong> CÔNG TY VIBE FASHION<br>
+                <strong style="color:var(--text-primary)">Nội dung CK:</strong> <span style="color:var(--accent)">VIBE + SĐT của bạn</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-vibe btn-vibe-primary" id="place-order-btn"
+                  style="width:100%;justify-content:center;font-size:0.875rem;padding:1.1rem 2rem">
+            <i class="bi bi-lock-fill"></i>
+            Đặt Hàng — Xác Nhận Đơn
+          </button>
+
+          <p style="text-align:center;font-size:0.65rem;color:var(--text-muted)">
+            Bằng cách đặt hàng, bạn đồng ý với
+            <a href="#" style="color:var(--accent)">Điều khoản dịch vụ</a> và
+            <a href="#" style="color:var(--accent)">Chính sách bảo mật</a> của VIBE.
+          </p>
+        </div>
+
+        <!-- RIGHT: Order Summary -->
+        <div>
+          <div class="order-summary-card">
+            <div class="summary-title">Đơn Hàng Của Bạn</div>
+
+            <!-- Items injected by JS -->
+            <div id="checkout-order-items">
+              <div class="skeleton" style="height:80px;border-radius:var(--radius);margin-bottom:0.75rem"></div>
+              <div class="skeleton" style="height:80px;border-radius:var(--radius)"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border-color);padding-top:1rem;margin-top:0.5rem">
+              <div class="summary-row" style="margin-bottom:0.5rem">
+                <span style="font-size:0.75rem;color:var(--text-secondary)">Tạm tính</span>
+                <span style="font-size:0.75rem" id="checkout-subtotal">—</span>
+              </div>
+              <div class="summary-row" style="margin-bottom:0.5rem">
+                <span style="font-size:0.75rem;color:var(--text-secondary)">Phí vận chuyển</span>
+                <span style="font-size:0.75rem" id="checkout-shipping">—</span>
+              </div>
+              <div class="summary-row total" style="margin-top:0.75rem;padding-top:0.75rem">
+                <span>Tổng cộng</span>
+                <span class="summary-amount" id="checkout-total">—</span>
+              </div>
+            </div>
+
+            <!-- Guarantee -->
+            <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-secondary);border-radius:var(--radius);font-size:0.7rem;color:var(--text-muted);text-align:center;line-height:1.7">
+              <i class="bi bi-shield-check" style="color:var(--accent);font-size:1.1rem;display:block;margin-bottom:0.4rem"></i>
+              Giao dịch được bảo mật bởi SSL 256-bit.<br>
+              Hàng chính hãng Whenever, đổi trả trong 7 ngày.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/vibe.js"></script>
+<script>
+  // Payment option toggle
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input[type="radio"]').checked = true;
+      // Show/hide bank info
+      const val = opt.querySelector('input[type="radio"]').value;
+      document.getElementById('bank-info').style.display = val === 'bank_transfer' ? 'block' : 'none';
+    });
+  });
+
+  // Form validation
+  document.getElementById('checkout-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const required = ['cust-name','cust-email','cust-phone','cust-address','cust-district','cust-city'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = 'var(--danger)';
+        valid = false;
+        setTimeout(() => el.style.borderColor = 'var(--border-color)', 2500);
+      }
+    });
+    if (!valid) { Toast.show('Vui lòng điền đầy đủ thông tin', 'error'); return; }
+    CheckoutPage.placeOrder();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Hàng Thành Công — VIBE × Whenever</title>
+  <meta name="description" content="Cảm ơn bạn đã đặt hàng tại VIBE. Đơn hàng của bạn đang được xử lý.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/vibe.css">
+</head>
+<body>
+
+<!-- Minimal Navbar -->
+<nav class="vibe-navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="vibe-logo">VIBE<span class="logo-dot"></span></a>
+    <div></div>
+    <a href="../index.html" class="btn-vibe btn-vibe-ghost" style="font-size:0.65rem">
+      Về trang chủ <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:9998"></canvas>
+
+<!-- CONFIRMATION BODY -->
+<main class="confirmation-wrap" id="confirmation-root" style="padding-top:calc(var(--navbar-h) + 2rem)">
+
+  <div class="confirmation-card fade-up">
+    <!-- Success icon -->
+    <div class="confirm-icon">
+      <i class="bi bi-check-lg" style="color:var(--accent)"></i>
+    </div>
+
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem">
+      Đặt hàng thành công
+    </div>
+    <h1 style="font-family:var(--font-editorial);font-size:2rem;font-weight:300;font-style:italic;text-transform:none;margin-bottom:0.5rem">
+      Cảm ơn, <span id="confirm-name" style="color:var(--accent)">bạn</span>!
+    </h1>
+    <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem">
+      Đơn hàng của bạn đã được xác nhận và đang chờ xử lý.<br>
+      Chúng tôi sẽ liên hệ xác nhận trong vòng <strong style="color:var(--text-primary)">30 phút</strong>.
+    </p>
+
+    <!-- Order Number -->
+    <div>
+      <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.375rem">
+        Mã đơn hàng
+      </div>
+      <div class="confirm-order-num" id="order-number-display">VIBE-XXXXXXXX</div>
+    </div>
+
+    <!-- Order Details -->
+    <div style="margin-top:1.75rem;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.25rem;text-align:left">
+      <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.875rem">Chi tiết đơn hàng</div>
+
+      <div style="display:flex;flex-direction:column;gap:0.625rem">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem">
+          <span style="color:var(--text-muted)">Tổng thanh toán</span>
+          <span style="color:var(--accent);font-weight:700" id="confirm-total">—</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem">
+          <span style="color:var(--text-muted)">Phương thức</span>
+          <span id="confirm-payment">Thanh toán khi nhận hàng</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem">
+          <span style="color:var(--text-muted)">Thời gian giao hàng</span>
+          <span>2 – 4 ngày làm việc</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div style="margin-top:1.75rem">
+      <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem">
+        Quy trình xử lý
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:0.5rem;position:relative">
+        <div style="position:absolute;top:16px;left:10%;right:10%;height:1px;background:var(--border-color)"></div>
+
+        <div style="text-align:center;flex:1;position:relative;z-index:1">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;font-size:0.75rem;color:#000;font-weight:700">✓</div>
+          <div style="font-size:0.6rem;letter-spacing:0.05em;color:var(--accent)">Đặt hàng</div>
+        </div>
+        <div style="text-align:center;flex:1;position:relative;z-index:1">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;font-size:0.75rem;color:var(--accent);font-weight:700;animation:pulse-ring 2s ease-in-out infinite">2</div>
+          <div style="font-size:0.6rem;letter-spacing:0.05em;color:var(--text-muted)">Xác nhận</div>
+        </div>
+        <div style="text-align:center;flex:1;position:relative;z-index:1">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;font-size:0.75rem;color:var(--text-muted)">3</div>
+          <div style="font-size:0.6rem;letter-spacing:0.05em;color:var(--text-muted)">Vận chuyển</div>
+        </div>
+        <div style="text-align:center;flex:1;position:relative;z-index:1">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;font-size:0.75rem;color:var(--text-muted)">4</div>
+          <div style="font-size:0.6rem;letter-spacing:0.05em;color:var(--text-muted)">Nhận hàng</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;justify-content:center">
+      <a href="shop.html" class="btn-vibe btn-vibe-primary">
+        <i class="bi bi-grid-3x3-gap"></i> Tiếp tục mua sắm
+      </a>
+      <a href="../index.html" class="btn-vibe btn-vibe-outline">
+        <i class="bi bi-house"></i> Về trang chủ
+      </a>
+    </div>
+
+    <!-- Social share -->
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-color)">
+      <div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.875rem">
+        Chia sẻ phong cách của bạn
+      </div>
+      <div style="display:flex;gap:0.625rem;justify-content:center">
+        <a href="https://www.facebook.com" target="_blank" class="social-btn" aria-label="Facebook">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" class="social-btn" aria-label="TikTok">
+          <i class="bi bi-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/vibe.js"></script>
+<script>
+  // Extra animations
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,192,1,0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(255,192,1,0); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Simple confetti effect
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: Math.random() * 6 + 3,
+    d: Math.random() * 80 + 20,
+    color: ['#FFC001','#FFFFFF','#E6AC00','#FFD966','#141414'][Math.floor(Math.random()*5)],
+    tilt: Math.floor(Math.random() * 10) - 10,
+    tiltAngleInc: Math.random() * 0.07 + 0.05,
+    tiltAngle: 0
+  }));
+
+  let animFrame, tick = 0;
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    tick++;
+    particles.forEach(p => {
+      p.tiltAngle += p.tiltAngleInc;
+      p.y += (Math.cos(tick / p.d) + 1.5) * 1.5;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+      ctx.stroke();
+      if (p.y > canvas.height) {
+        p.x = Math.random() * canvas.width;
+        p.y = -10;
+      }
+    });
+    if (tick < 300) animFrame = requestAnimationFrame(drawConfetti);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  setTimeout(() => drawConfetti(), 400);
+
+  // Fill in order info from localStorage
+  document.addEventListener('DOMContentLoaded', () => {
+    ConfirmationPage.init();
+  });
+</script>
+</body>
+</html>

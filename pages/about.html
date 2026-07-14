@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về VIBE × Whenever — Câu Chuyện Thương Hiệu</title>
+  <meta name="description" content="Tìm hiểu về VIBE và đối tác thương hiệu Whenever Atelier. Sứ mệnh, giá trị và triết lý thời trang tối giản, bền vững của chúng tôi.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/vibe.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="vibe-navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="vibe-logo">VIBE<span class="logo-dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html" class="nav-link">Trang Chủ</a></li>
+      <li><a href="shop.html" class="nav-link">Sản Phẩm</a></li>
+      <li><a href="about.html" class="nav-link active">Về Chúng Tôi</a></li>
+      <li><a href="https://whenever.vn" class="nav-link" target="_blank">Whenever ↗</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-search-btn" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
+      <a href="cart.html" class="nav-cart-btn" aria-label="Giỏ hàng">
+        <i class="bi bi-bag"></i>
+        <span class="cart-badge" id="cart-badge-nav">0</span>
+      </a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="../index.html" class="nav-link">Trang Chủ</a>
+  <a href="shop.html" class="nav-link">Sản Phẩm</a>
+  <a href="about.html" class="nav-link active">Về Chúng Tôi</a>
+  <a href="https://whenever.vn" class="nav-link" target="_blank">Whenever ↗</a>
+  <a href="cart.html" class="nav-link" style="margin-top:1rem;color:var(--accent)"><i class="bi bi-bag me-2"></i>Giỏ Hàng</a>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<div class="search-overlay" id="search-overlay">
+  <div class="search-overlay-inner">
+    <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem">Tìm kiếm sản phẩm</p>
+    <div class="search-input-wrap">
+      <input type="text" id="global-search-input" placeholder="Nhập tên sản phẩm...">
+      <button class="search-close-btn" id="search-close-btn"><i class="bi bi-x-lg"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT HERO ============ -->
+<section class="about-hero">
+  <!-- Gradient overlay stands in for image if it fails to load -->
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#050505 0%,#1a1400 50%,#050505 100%)"></div>
+  <!-- Accent glow -->
+  <div style="position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);
+              width:600px;height:600px;border-radius:50%;
+              background:radial-gradient(ellipse, rgba(255,192,1,0.08) 0%, transparent 70%);
+              pointer-events:none"></div>
+  <!-- Grid overlay -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:80px 80px"></div>
+
+  <div class="container-vibe" style="position:relative;z-index:2">
+    <div class="about-hero-content">
+      <div class="hero-label" style="justify-content:flex-start;margin-bottom:1.5rem">
+        <i class="bi bi-star-fill" style="font-size:0.5rem"></i>
+        Est. 2020 — Hà Nội & TP. Hồ Chí Minh
+      </div>
+      <h1 style="font-family:var(--font-editorial);font-size:clamp(3rem,7vw,6rem);
+                 font-weight:300;font-style:italic;text-transform:none;letter-spacing:-0.02em;
+                 line-height:1;margin-bottom:1rem">
+        Về VIBE<br>
+        <span style="font-size:0.5em;font-family:var(--font-mono);font-style:normal;
+                     font-weight:700;letter-spacing:0.2em;color:var(--accent)">
+          × WHENEVER
+        </span>
+      </h1>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);max-width:500px;line-height:1.9">
+        Câu chuyện về thời trang authentic, tối giản và<br>
+        sứ mệnh phân phối Whenever tại Việt Nam.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND INTRO ============ -->
+<section class="section-pad">
+  <div class="container-vibe">
+    <div class="about-intro-grid">
+
+      <!-- Text -->
+      <div class="fade-up">
+        <div class="section-label">Câu Chuyện Của Chúng Tôi</div>
+        <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem">
+          VIBE ra đời<br>từ tình yêu<br>với thời trang Việt
+        </h2>
+        <div style="font-size:0.8rem;color:var(--text-secondary);line-height:2;display:flex;flex-direction:column;gap:1rem">
+          <p>
+            Năm 2024, VIBE được thành lập với một sứ mệnh rõ ràng: đưa sản phẩm của
+            <strong style="color:var(--text-primary)">Whenever Atelier</strong> — thương hiệu thời trang
+            tối giản, bền vững và thuần Việt — đến tay nhiều người tiêu dùng hơn thông qua
+            một nền tảng thương mại điện tử hiện đại.
+          </p>
+          <p>
+            Chúng tôi tin rằng thời trang không nên là cuộc đua theo xu hướng nhất thời.
+            Mỗi sản phẩm từ Whenever được thiết kế để <em>tồn tại lâu dài</em> —
+            về chất lượng, kiểu dáng lẫn giá trị.
+          </p>
+          <p>
+            Từ chiếc áo thun cotton 100% đến bộ loungewear modal cao cấp,
+            mỗi item đều mang trong mình triết lý <strong style="color:var(--accent)">"less, but better"</strong>
+            của Whenever Atelier.
+          </p>
+        </div>
+        <div style="margin-top:2rem">
+          <a href="shop.html" class="btn-vibe btn-vibe-primary">
+            Khám phá bộ sưu tập <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="fade-up">
+        <div style="position:relative">
+          <div style="aspect-ratio:3/4;background:var(--bg-card);border-radius:var(--radius-xl);overflow:hidden;
+                      border:1px solid var(--border-color)">
+            <img src="https://file.hstatic.net/200001023102/file/about_whenever.jpg"
+                 alt="Whenever Atelier Studio"
+                 style="width:100%;height:100%;object-fit:cover;filter:brightness(0.85)"
+                 onerror="this.parentElement.style.background='linear-gradient(135deg,#1C1C1C 0%,#2a2a2a 100%)'">
+            <!-- Overlay text -->
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:2rem;
+                        background:linear-gradient(transparent,rgba(0,0,0,0.8))">
+              <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.25rem">
+                Whenever Atelier
+              </div>
+              <div style="font-family:var(--font-editorial);font-size:1.25rem;font-style:italic;color:#fff">
+                "Wear Whenever, Wear Always"
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating badge -->
+          <div style="position:absolute;top:-1rem;right:-1rem;background:var(--accent);
+                      color:#000;border-radius:var(--radius-lg);padding:1rem 1.25rem;
+                      text-align:center;box-shadow:var(--shadow-accent)">
+            <div style="font-size:1.5rem;font-weight:700;line-height:1">454+</div>
+            <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600">Sản phẩm</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section style="background:var(--bg-secondary);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);padding:4rem 0">
+  <div class="container-vibe">
+    <div class="stats-grid stagger-children">
+      <div class="stat-item">
+        <div class="stat-number">2020</div>
+        <div class="stat-label">Năm Thành Lập</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">454+</div>
+        <div class="stat-label">Sản Phẩm</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Khách Hàng</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHENEVER BRAND ============ -->
+<section class="section-pad">
+  <div class="container-vibe">
+    <div class="section-header fade-up">
+      <div>
+        <div class="section-label">Đối Tác Thương Hiệu</div>
+        <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.5rem)">
+          Whenever Atelier
+        </h2>
+      </div>
+      <a href="https://whenever.vn" target="_blank" rel="noopener" class="btn-vibe btn-vibe-outline">
+        Truy cập whenever.vn <i class="bi bi-box-arrow-up-right"></i>
+      </a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem" class="stagger-children">
+
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem">
+        <div style="width:48px;height:48px;background:var(--accent-glow);border:1px solid var(--accent);
+                    border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;
+                    font-size:1.25rem;margin-bottom:1.25rem">🎨</div>
+        <h3 style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem">
+          Thiết Kế Tối Giản
+        </h3>
+        <p style="font-size:0.75rem;color:var(--text-secondary);line-height:1.9">
+          Whenever theo đuổi phong cách minimalism — ít chi tiết rườm rà, nhiều tinh tế trong từng đường kim mũi chỉ. Mỗi sản phẩm là sự cân bằng hoàn hảo giữa form dáng và chức năng.
+        </p>
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem">
+        <div style="width:48px;height:48px;background:var(--accent-glow);border:1px solid var(--accent);
+                    border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;
+                    font-size:1.25rem;margin-bottom:1.25rem">🌿</div>
+        <h3 style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem">
+          Bền Vững &amp; Trách Nhiệm
+        </h3>
+        <p style="font-size:0.75rem;color:var(--text-secondary);line-height:1.9">
+          Whenever ưu tiên sử dụng chất liệu tự nhiên và quy trình sản xuất có trách nhiệm. Từ cotton hữu cơ, linen, merino wool đến raw denim — tất cả đều được chọn lọc kỹ càng.
+        </p>
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem">
+        <div style="width:48px;height:48px;background:var(--accent-glow);border:1px solid var(--accent);
+                    border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;
+                    font-size:1.25rem;margin-bottom:1.25rem">🇻🇳</div>
+        <h3 style="font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem">
+          Tự Hào Thuần Việt
+        </h3>
+        <p style="font-size:0.75rem;color:var(--text-secondary);line-height:1.9">
+          Ra đời tại Việt Nam, Whenever tự hào mang bản sắc văn hóa Việt vào từng thiết kế. Thương hiệu được xây dựng bởi người Việt, cho người Việt và vươn ra thế giới.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES SHOWCASE ============ -->
+<section style="background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:5rem 0">
+  <div class="container-vibe">
+    <div class="section-header fade-up">
+      <div>
+        <div class="section-label">Danh Mục Sản Phẩm</div>
+        <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.5rem)">
+          Bộ Sưu Tập Whenever
+        </h2>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem" class="stagger-children">
+      <a href="shop.html?cat=tee-shirt" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">👕</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Áo Thun</div>
+      </a>
+      <a href="shop.html?cat=loungewear" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">🛋️</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Loungewear</div>
+      </a>
+      <a href="shop.html?cat=bomber" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">🧥</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Bomber</div>
+      </a>
+      <a href="shop.html?cat=bottoms" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">👖</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Quần Dài</div>
+      </a>
+      <a href="shop.html?cat=knit" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">🧶</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Áo Len</div>
+      </a>
+      <a href="shop.html?cat=so-mi" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">👔</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Sơ Mi</div>
+      </a>
+      <a href="shop.html?cat=accessories" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">👜</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">Phụ Kiện</div>
+      </a>
+      <a href="shop.html?cat=whenever-active" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all var(--transition);display:block" class="cat-link">
+        <div style="font-size:1.5rem;margin-bottom:0.625rem">⚡</div>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-primary)">WH Active</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section style="padding:6rem 0;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(255,192,1,0.07) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="container-vibe">
+    <div class="fade-up" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label">Bắt Đầu Ngay</div>
+      <h2 style="font-family:var(--font-editorial);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;font-style:italic;text-transform:none;letter-spacing:-0.02em;margin-bottom:1rem">
+        Định nghĩa phong cách<br>
+        <span style="color:var(--accent)">của riêng bạn.</span>
+      </h2>
+      <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.9;margin-bottom:2.5rem">
+        Khám phá hơn 454 sản phẩm từ Whenever Atelier.<br>
+        Hàng chính hãng, giao hàng toàn quốc, đổi trả dễ dàng.
+      </p>
+      <a href="shop.html" class="btn-vibe btn-vibe-primary" style="font-size:0.8rem;padding:1rem 2.5rem">
+        <i class="bi bi-grid-3x3-gap"></i>
+        Khám Phá Bộ Sưu Tập
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="vibe-footer">
+  <div class="container-vibe">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="vibe-logo" style="font-size:1.25rem">VIBE<span class="logo-dot"></span></div>
+        <p>Nền tảng thương mại điện tử chính thức phân phối sản phẩm thương hiệu Whenever tại Việt Nam.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="https://whenever.vn" target="_blank" rel="noopener" class="social-btn"><i class="bi bi-globe2"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Sản Phẩm</div>
+        <ul class="footer-links">
+          <li><a href="shop.html?cat=tee-shirt">Áo Thun</a></li>
+          <li><a href="shop.html?cat=loungewear">Loungewear</a></li>
+          <li><a href="shop.html?cat=sweatshirt">Áo Khoác Nỉ</a></li>
+          <li><a href="shop.html?cat=bomber">Bomber</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Thông Tin</div>
+        <ul class="footer-links">
+          <li><a href="about.html">Về VIBE</a></li>
+          <li><a href="https://whenever.vn" target="_blank">Whenever Atelier</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Liên Hệ</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@vibefashion.vn"><i class="bi bi-envelope me-2"></i>hello@vibefashion.vn</a></li>
+          <li><a href="tel:+84901234567"><i class="bi bi-telephone me-2"></i>0901 234 567</a></li>
+          <li><span style="color:var(--text-muted)"><i class="bi bi-clock me-2"></i>8:00 – 22:00 hàng ngày</span></li>
+          <li><span style="color:var(--text-muted)"><i class="bi bi-geo-alt me-2"></i>TP. Hồ Chí Minh</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 VIBE. Nền tảng phân phối chính thức Whenever Atelier.</span>
+      <span style="display:flex;align-items:center;gap:0.5rem">
+        <i class="bi bi-shield-lock" style="color:var(--accent)"></i>
+        Thanh toán bảo mật SSL
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/vibe.js"></script>
+<script>
+  // Category link hover
+  document.querySelectorAll('.cat-link').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      el.style.borderColor = 'var(--accent)';
+      el.style.background = 'var(--accent-glow)';
+      el.style.transform = 'translateY(-3px)';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.borderColor = 'var(--border-color)';
+      el.style.background = 'var(--bg-card)';
+      el.style.transform = '';
+    });
+  });
+</script>
+</body>
+</html>
